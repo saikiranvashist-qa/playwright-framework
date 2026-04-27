@@ -9,7 +9,8 @@ test.describe("login verification", () => {
     const login = new LoginPage(page);
     await login.goto();
     await login.login("standard_user", "secret_sauce");
-    await expect(page).toHaveURL(/\/inventory\.html/);
+    // await expect(page).toHaveURL(/\/inventory\.html/);
+    await expect(page).toHaveURL(/\/wrongpage\.html/);
   });
 
   test("locked out user cannot log in", { tag: ["@regression"] }, async ({ page }) => {
